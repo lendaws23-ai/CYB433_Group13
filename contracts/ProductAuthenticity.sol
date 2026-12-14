@@ -78,6 +78,7 @@ address public immutable admin;
 
     // helper function holding hand-over rules 
     function _isAllowedReceiver(Status s, address to) internal view returns (bool) {
+        if (to == admin) return false;   // separation of duties: the admin never owns products
         if (s == Status.Manufactured && isRetailer[to]) {
             return true;
         } else if (s == Status.WithRetailer && !isManufacturer[to]) {
