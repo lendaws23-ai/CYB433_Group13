@@ -18,8 +18,7 @@ contract ProductAuthenticity {
     mapping (bytes32 => Product) private products;
 
     // define roles
-    address public admin;
-
+address public immutable admin;
     mapping (address => bool) public isManufacturer;
     mapping (address => bool) public isRetailer;
 

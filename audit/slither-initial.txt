@@ -1,1 +1,60 @@
-
+'npx hardhat clean' running (wd: C:\Users\heba\CYB433_Group13)
+'npx hardhat clean --global' running (wd: C:\Users\heba\CYB433_Group13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\logging\__init__.py", line 1154, in emit
+    stream.write(msg + self.terminator)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\colorama\ansitowin32.py", line 47, in write
+    self.__convertor.write(text)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\colorama\ansitowin32.py", line 177, in write
+    self.write_and_convert(text)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\colorama\ansitowin32.py", line 205, in write_and_convert
+    self.write_plain_text(text, cursor, len(text))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\colorama\ansitowin32.py", line 210, in write_plain_text
+    self.wrapped.write(text[start:end])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1256.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u25c7' in position 27: character maps to <undefined>
+Call stack:
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Scripts\slither.exe\__main__.py", line 5, in <module>
+    sys.exit(main())
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\slither\__main__.py", line 815, in main
+    main_impl(all_detector_classes=detectors, all_printer_classes=printers)
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\slither\__main__.py", line 936, in main_impl
+    ) = process_all(filename, args, detector_classes, printer_classes)
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\slither\__main__.py", line 100, in process_all
+    compilations = compile_all(target, **vars(args))
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\crytic_compile\crytic_compile.py", line 870, in compile_all
+    compilations.append(CryticCompile(target, **kwargs))
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\crytic_compile\crytic_compile.py", line 279, in __init__
+    self._compile(**kwargs)
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\crytic_compile\crytic_compile.py", line 725, in _compile
+    self._platform.compile(self, **kwargs)
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\crytic_compile\platform\hardhat.py", line 213, in compile
+    detected_paths = self._get_hardhat_paths(base_cmd, kwargs)
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\crytic_compile\platform\hardhat.py", line 336, in _get_hardhat_paths
+    config_str = self._run_hardhat_console(base_cmd, print_paths)
+  File "C:\Users\heba\AppData\Local\Programs\Python\Python313\Lib\site-packages\crytic_compile\platform\hardhat.py", line 381, in _run_hardhat_console
+    LOGGER.info("Problem executing hardhat: %s", stderr)
+Message: 'Problem executing hardhat: %s'
+Arguments: ('\u25c7 injected env (0) from .env\n\u25c7 injected env (0) from .env\n',)
+'npx hardhat compile --force' running (wd: C:\Users\heba\CYB433_Group13)
+INFO:Detectors:
+Detector: timestamp
+ProductAuthenticity.acceptTransfer(bytes32) (contracts/ProductAuthenticity.sol#171-194) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > p.pendingSince + 604800 (contracts/ProductAuthenticity.sol#179)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: immutable-states
+ProductAuthenticity.admin (contracts/ProductAuthenticity.sol#21) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (1 contracts with 102 detectors), 2 result(s) found
