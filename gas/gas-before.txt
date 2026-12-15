@@ -1,1 +1,57 @@
+﻿# Gas Optimization Report – Before Optimization (Baseline)
+
+## 1. Environment and Compiler Settings
+
+- Project: ProductAuthenticity
+- Framework: Hardhat
+- Solidity Version: 0.8.24
+- Optimizer: Enabled
+- Optimizer Runs: 200
+- Block Gas Limit: 60,000,000 gas
+
+## 2. Test Results
+
+- Total Tests: 17
+- Passed: 17
+- Failed: 0
+- Test Execution Time: 955 ms
+
+All 17 tests passed successfully before applying any gas optimization.
+
+## 3. Gas Consumption – Before Optimization
+
+| Function | Minimum Gas | Maximum Gas | Average Gas | Calls |
+|---|---:|---:|---:|---:|
+| acceptTransfer | 37,977 | 42,212 | 40,715 | 7 |
+| addManufacturer | N/A | N/A | 47,704 | 12 |
+| addRetailer | 47,680 | 47,692 | 47,685 | 14 |
+| cancelTransfer | N/A | N/A | 28,806 | 1 |
+| initiateTransfer | 78,295 | 80,447 | 80,135 | 8 |
+| registerProduct | 102,774 | 102,786 | 102,777 | 8 |
+| removeManufacturer | N/A | N/A | 23,498 | 1 |
+| removeRetailer | N/A | N/A | 23,508 | 1 |
+| reportStolen | N/A | N/A | 48,222 | 1 |
+| revokeProduct | N/A | N/A | 33,280 | 3 |
+
+## 4. Contract Deployment Cost
+
+- Deployment Gas: 1,435,274 gas
+- Percentage of Block Gas Limit: 2.4%
+
+## 5. Initial Analysis
+
+Based on the baseline results, the most gas-consuming functions are:
+
+1. registerProduct – 102,777 average gas.
+2. initiateTransfer – 80,135 average gas.
+
+The registerProduct function has the highest average gas consumption among the measured functions, making it a potential candidate for optimization.
+
+## 6. Purpose of Optimization
+
+The purpose of the optimization process is to reduce gas consumption while maintaining the original contract functionality and security.
+
+Each optimization will be applied and tested separately. After every change, the test suite and gas report will be reviewed and compared against these baseline results.
+
+**Note:** These results represent the original contract before any gas optimization.
 
