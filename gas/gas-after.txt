@@ -1,1 +1,57 @@
+◇ injected env (0) from .env
+Compiled 1 Solidity file successfully (evm target: paris).              
 
+  ProductAuthenticity - Registration and Access Control
+    ✔ Should allow the admin to add a manufacturer
+    ✔ Should revert when a non-admin tries to add a manufacturer
+    ✔ Should revert when adding a manufacturer with a zero address
+    ✔ Should allow the admin to remove a manufacturer
+    ✔ Should allow the admin to add a retailer
+    ✔ Should allow the admin to remove a retailer
+    ✔ Should allow an approved manufacturer to register a product
+    ✔ Should revert when a non-manufacturer tries to register a product
+    ✔ Should revert when registering a duplicate product
+    ✔ Should prevent a manufacturer from becoming a retailer
+    ✔ Should reject an empty serial number
+
+  ProductAuthenticity - Transfer and Status Management
+    ✔ Product Transfer and Ownership
+    ✔ Transfer Expiration and Cancellation
+    ✔ Stolen Product
+    ✔ Revoke Manufactured Product
+    ✔ Revoke Product With Retailer
+    ✔ Revoke Sold Product
+
+·----------------------------------------------|---------------------------|-------------|-----------------------------·
+|             Solc version: 0.8.24             ·  Optimizer enabled: true  ·  Runs: 200  ·  Block limit: 60000000 gas  │
+···············································|···························|·············|······························
+|  Methods                                                                                                             │
+························|······················|·············|·············|·············|···············|··············
+|  Contract             ·  Method              ·  Min        ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  acceptTransfer      ·      37977  ·      42212  ·      40715  ·            7  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  addManufacturer     ·          -  ·          -  ·      47704  ·           12  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  addRetailer         ·      47680  ·      47692  ·      47685  ·           14  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  cancelTransfer      ·          -  ·          -  ·      28806  ·            1  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  initiateTransfer    ·      78295  ·      80447  ·      80135  ·            8  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  registerProduct     ·     102481  ·     102493  ·     102484  ·            8  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  removeManufacturer  ·          -  ·          -  ·      23498  ·            1  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  removeRetailer      ·          -  ·          -  ·      23508  ·            1  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  reportStolen        ·          -  ·          -  ·      48222  ·            1  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  ProductAuthenticity  ·  revokeProduct       ·          -  ·          -  ·      33280  ·            3  ·          -  │
+························|······················|·············|·············|·············|···············|··············
+|  Deployments                                 ·                                         ·  % of limit   ·             │
+···············································|·············|·············|·············|···············|··············
+|  ProductAuthenticity                         ·          -  ·          -  ·    1483624  ·        2.5 %  ·          -  │
+·----------------------------------------------|-------------|-------------|-------------|---------------|-------------·
+
+  17 passing (1s)
