@@ -1,4 +1,4 @@
-﻿# Gas Optimization Report – Before Optimization (Baseline)
+# Gas Optimization Report – Before Optimization (Baseline)
 
 ## 1. Environment and Compiler Settings
 
@@ -16,7 +16,7 @@
 - Failed: 0
 - Test Execution Time: 955 ms
 
-All 17 tests passed successfully before applying any gas optimization.
+All 17 tests passed successfully before applying gas optimization.
 
 ## 3. Gas Consumption – Before Optimization
 
@@ -47,11 +47,8 @@ Based on the baseline results, the most gas-consuming functions are:
 
 The registerProduct function has the highest average gas consumption among the measured functions, making it a potential candidate for optimization.
 
-## 6. Purpose of Optimization
+## 6. Optimization Objective
 
-The purpose of the optimization process is to reduce gas consumption while maintaining the original contract functionality and security.
+The optimization process aims to reduce gas consumption while maintaining the contract's original functionality and security.
 
-Each optimization will be applied and tested separately. After every change, the test suite and gas report will be reviewed and compared against these baseline results.
-
-**Note:** These results represent the original contract before any gas optimization.
-
+These results serve as the baseline for comparison with the optimized contract.
