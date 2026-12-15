@@ -1,57 +1,70 @@
-◇ injected env (0) from .env
-Compiled 1 Solidity file successfully (evm target: paris).              
+# Gas Optimization Report – After Optimization
 
-  ProductAuthenticity - Registration and Access Control
-    ✔ Should allow the admin to add a manufacturer
-    ✔ Should revert when a non-admin tries to add a manufacturer
-    ✔ Should revert when adding a manufacturer with a zero address
-    ✔ Should allow the admin to remove a manufacturer
-    ✔ Should allow the admin to add a retailer
-    ✔ Should allow the admin to remove a retailer
-    ✔ Should allow an approved manufacturer to register a product
-    ✔ Should revert when a non-manufacturer tries to register a product
-    ✔ Should revert when registering a duplicate product
-    ✔ Should prevent a manufacturer from becoming a retailer
-    ✔ Should reject an empty serial number
+## 1. Environment and Compiler Settings
 
-  ProductAuthenticity - Transfer and Status Management
-    ✔ Product Transfer and Ownership
-    ✔ Transfer Expiration and Cancellation
-    ✔ Stolen Product
-    ✔ Revoke Manufactured Product
-    ✔ Revoke Product With Retailer
-    ✔ Revoke Sold Product
+- Project: ProductAuthenticity
+- Framework: Hardhat
+- Solidity Version: 0.8.24
+- Optimizer: Enabled
+- Optimizer Runs: 200
+- Block Gas Limit: 60,000,000 gas
 
-·----------------------------------------------|---------------------------|-------------|-----------------------------·
-|             Solc version: 0.8.24             ·  Optimizer enabled: true  ·  Runs: 200  ·  Block limit: 60000000 gas  │
-···············································|···························|·············|······························
-|  Methods                                                                                                             │
-························|······················|·············|·············|·············|···············|··············
-|  Contract             ·  Method              ·  Min        ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  acceptTransfer      ·      37977  ·      42212  ·      40715  ·            7  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  addManufacturer     ·          -  ·          -  ·      47704  ·           12  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  addRetailer         ·      47680  ·      47692  ·      47685  ·           14  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  cancelTransfer      ·          -  ·          -  ·      28806  ·            1  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  initiateTransfer    ·      78295  ·      80447  ·      80135  ·            8  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  registerProduct     ·     102481  ·     102493  ·     102484  ·            8  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  removeManufacturer  ·          -  ·          -  ·      23498  ·            1  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  removeRetailer      ·          -  ·          -  ·      23508  ·            1  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  reportStolen        ·          -  ·          -  ·      48222  ·            1  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  ProductAuthenticity  ·  revokeProduct       ·          -  ·          -  ·      33280  ·            3  ·          -  │
-························|······················|·············|·············|·············|···············|··············
-|  Deployments                                 ·                                         ·  % of limit   ·             │
-···············································|·············|·············|·············|···············|··············
-|  ProductAuthenticity                         ·          -  ·          -  ·    1483624  ·        2.5 %  ·          -  │
-·----------------------------------------------|-------------|-------------|-------------|---------------|-------------·
+## 2. Test Results
 
-  17 passing (1s)
+- Total Tests: 17
+- Passed: 17
+- Failed: 0
+
+All 17 tests passed successfully after applying the gas optimization.
+
+## 3. Gas Consumption – After Optimization
+
+| Function | Minimum Gas | Maximum Gas | Average Gas | Calls |
+|---|---:|---:|---:|---:|
+| acceptTransfer | 37,977 | 42,212 | 40,715 | 7 |
+| addManufacturer | N/A | N/A | 47,704 | 12 |
+| addRetailer | 47,680 | 47,692 | 47,685 | 14 |
+| cancelTransfer | N/A | N/A | 28,806 | 1 |
+| initiateTransfer | 78,295 | 80,447 | 80,135 | 8 |
+| registerProduct | 102,481 | 102,493 | 102,484 | 8 |
+| removeManufacturer | N/A | N/A | 23,498 | 1 |
+| removeRetailer | N/A | N/A | 23,508 | 1 |
+| reportStolen | N/A | N/A | 48,222 | 1 |
+| revokeProduct | N/A | N/A | 33,280 | 3 |
+
+## 4. Contract Deployment Cost
+
+- Deployment Gas: 1,483,624 gas
+- Percentage of Block Gas Limit: 2.5%
+
+## 5. Optimization Applied
+
+The registerProduct function was optimized by changing its string parameters from memory to calldata.
+
+Before:
+- string memory serialNumber
+- string memory metadataCid
+
+After:
+- string calldata serialNumber
+- string calldata metadataCid
+
+The calldata data location allows the function to read input data directly from transaction call data instead of creating memory copies.
+
+## 6. Performance Analysis
+
+The average gas consumption of registerProduct decreased from 102,777 gas to 102,484 gas.
+
+This represents a reduction of 293 gas, approximately 0.2851%.
+
+The other measured functions maintained the same average gas consumption.
+
+All 17 tests continued to pass after the optimization, indicating that the tested contract functionality was preserved.
+
+The deployment cost increased from 1,435,274 gas to 1,483,624 gas. This difference should be investigated separately and should not be presented as a deployment gas improvement.
+
+## 7. Conclusion
+
+The applied optimization successfully reduced the execution gas cost of the registerProduct function while maintaining all tested contract functionality.
+
+However, the improvement was relatively small, and the deployment gas increased. Therefore, the results demonstrate a function-level gas reduction rather than an overall reduction in every gas metric.
