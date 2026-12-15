@@ -14,8 +14,9 @@
 - Total Tests: 17
 - Passed: 17
 - Failed: 0
+- Test Execution Time: 1 second
 
-All 17 tests passed successfully after applying the gas optimization.
+All 17 tests passed successfully after applying gas optimization.
 
 ## 3. Gas Consumption – After Optimization
 
@@ -37,34 +38,21 @@ All 17 tests passed successfully after applying the gas optimization.
 - Deployment Gas: 1,483,624 gas
 - Percentage of Block Gas Limit: 2.5%
 
-## 5. Optimization Applied
+## 5. Optimization Analysis
 
-The registerProduct function was optimized by changing its string parameters from memory to calldata.
+The optimized contract showed a reduction in the average gas consumption of the registerProduct function.
 
-Before:
-- string memory serialNumber
-- string memory metadataCid
+- Before Optimization: 102,777 gas
+- After Optimization: 102,484 gas
+- Gas Saved: 293 gas
+- Gas Reduction: 0.285%
 
-After:
-- string calldata serialNumber
-- string calldata metadataCid
+The remaining measured functions showed no change in their average gas consumption.
 
-The calldata data location allows the function to read input data directly from transaction call data instead of creating memory copies.
+## 6. Test and Deployment Comparison
 
-## 6. Performance Analysis
+All 17 tests passed successfully after optimization, indicating that the tested functionality remained operational.
 
-The average gas consumption of registerProduct decreased from 102,777 gas to 102,484 gas.
+However, the contract deployment cost increased from 1,435,274 gas to 1,483,624 gas, representing an increase of 48,350 gas (approximately 3.37%).
 
-This represents a reduction of 293 gas, approximately 0.2851%.
-
-The other measured functions maintained the same average gas consumption.
-
-All 17 tests continued to pass after the optimization, indicating that the tested contract functionality was preserved.
-
-The deployment cost increased from 1,435,274 gas to 1,483,624 gas. This difference should be investigated separately and should not be presented as a deployment gas improvement.
-
-## 7. Conclusion
-
-The applied optimization successfully reduced the execution gas cost of the registerProduct function while maintaining all tested contract functionality.
-
-However, the improvement was relatively small, and the deployment gas increased. Therefore, the results demonstrate a function-level gas reduction rather than an overall reduction in every gas metric.
+The results indicate a limited improvement in transaction gas consumption, while deployment gas increased.
