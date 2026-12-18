@@ -8,7 +8,7 @@ describe("ProductAuthenticity - Transfer and Status Management", function () {
 
     beforeEach(async function () {
         [admin, manufacturer, retailer1, retailer2, customer1, customer2] = await ethers.getSigners();
-        const ProductAuthenticity = await ethers.getContractFactory("ProductAuthenticity", admin);
+        const ProductAuthenticity = await ethers.getContractFactory("contracts/ProductAuthenticity_Optimized.sol:ProductAuthenticity", admin);
         tracker = await ProductAuthenticity.deploy();
         await tracker.waitForDeployment();
 

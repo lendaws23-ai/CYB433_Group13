@@ -7,7 +7,7 @@ describe("ProductAuthenticity - Registration and Access Control", function () {
 
     beforeEach(async function () {
         [admin, manufacturer, retailer, customer] = await ethers.getSigners();
-        const ProductAuthenticity = await ethers.getContractFactory("ProductAuthenticity", admin);
+        const ProductAuthenticity = await ethers.getContractFactory("contracts/ProductAuthenticity_Optimized.sol:ProductAuthenticity", admin);
         tracker = await ProductAuthenticity.deploy();
         await tracker.waitForDeployment();
     });

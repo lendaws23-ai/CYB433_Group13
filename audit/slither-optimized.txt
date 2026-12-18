@@ -1,0 +1,11 @@
+# Slither scan of the deployed contract: contracts/ProductAuthenticity_Optimized.sol
+# Command: slither . --hardhat-ignore-compile --filter-paths 'contracts/ProductAuthenticity\.sol'
+# (filter hides results of the baseline file; Solidity 0.8.24, commit e11b9ed9, optimizer 200 runs)
+
+INFO:Detectors:
+Detector: timestamp
+ProductAuthenticity.acceptTransfer(bytes32) (contracts/ProductAuthenticity_Optimized.sol#182-205) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > p.pendingSince + 604800 (contracts/ProductAuthenticity_Optimized.sol#190)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (2 contracts with 102 detectors), 1 result(s) found
