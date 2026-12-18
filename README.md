@@ -42,7 +42,8 @@ npm install
 npm test                          # 27 unit tests on the local Hardhat network
 npm run coverage                  # line coverage 100%
 REPORT_GAS=true npx hardhat test  # gas report
-slither . --filter-paths 'contracts/ProductAuthenticity\.sol'   # static analysis of the deployed file
+slither .                        # all contracts: 2 results (the same timestamp finding, once per file)
+slither . --filter-paths 'contracts/ProductAuthenticity\.sol'   # deployed file only: 1 result
 ```
 
 To deploy and verify, copy `.env.example` to `.env`, fill in the three values, then:
@@ -53,6 +54,12 @@ npx hardhat verify --network sepolia <ADDRESS>
 ```
 
 `.env` is listed in `.gitignore`. No private key or API key is stored in this repository.
+
+## Results
+
+- Tests: 27 passing. Line coverage: 100%.
+- Slither: no High or Medium findings. One Low finding is accepted (block-timestamp in `acceptTransfer`, used for the 7-day expiry). The first Low finding (`admin` should be immutable) was fixed.
+- Gas: `gas/gas-before.txt` was measured on `ProductAuthenticity.sol` and `gas/gas-after.txt` on `ProductAuthenticity_Optimized.sol`. `registerProduct` went from 102,777 to 102,484 gas.
 
 ## Roles
 
